@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Life Insurance Cost Estimator — Ballpark Term Premium | TheInsurance.Guide</title>
+<meta name="description" content="Free life insurance cost estimator. Get a ballpark monthly premium for level term life by age, coverage, term length, health, and tobacco use. Educational estimate, no sign-up, math runs in your browser." />
+<meta name="theme-color" content="#0e7c86" />
+<link rel="canonical" href="https://spotclips.github.io/life-insurance-cost-estimator/" />
+<meta property="og:title" content="Life Insurance Cost Estimator" />
+<meta property="og:description" content="Ballpark your monthly term life premium by age, coverage, term, and health. Free, no sign-up." />
+<meta property="og:type" content="website" />
+<style>
+  :root{
+    --teal:#0e7c86; --teal-dk:#0a5b63; --ink:#0f1e2e; --slate:#41556b;
+    --mist:#7d8da5; --line:#dbe4ea; --bg:#f4f8f9; --card:#ffffff;
+    --good:#0f9d6f; --warn:#c2571a; --accent:#f0b429;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--teal-dk)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+  header.site{background:linear-gradient(135deg,var(--teal),var(--teal-dk));color:#fff;padding:22px 0}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .brand{font-weight:700;font-size:18px;letter-spacing:.2px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:9px}
+  .brand .dot{width:12px;height:12px;border-radius:3px;background:var(--accent);display:inline-block}
+  .brand small{display:block;font-weight:400;font-size:11px;opacity:.85;letter-spacing:.3px}
+  .nav-cta{color:#fff;text-decoration:none;font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,.5);
+    padding:7px 13px;border-radius:8px;white-space:nowrap}
+  .nav-cta:hover{background:rgba(255,255,255,.12)}
+  .crumb{font-size:13px;margin:16px 0 0}
+  .crumb a{color:var(--teal-dk);text-decoration:none;font-weight:600}
+  h1{font-size:27px;line-height:1.25;margin:12px 0 8px}
+  h1 em{color:var(--teal-dk)}
+  .lede{color:var(--slate);font-size:16px;margin-bottom:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:20px;
+    box-shadow:0 1px 3px rgba(15,30,46,.05)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;font-weight:600;color:var(--slate);margin-bottom:6px}
+  label .hint{font-weight:400;color:var(--mist);font-size:12px}
+  input,select{width:100%;padding:11px 12px;font-size:16px;border:1.5px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);transition:border-color .15s}
+  input:focus,select:focus{outline:none;border-color:var(--teal)}
+  .field{margin-bottom:16px}
+  .prefix{position:relative}
+  .prefix span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mist);font-size:16px}
+  .prefix input{padding-left:26px}
+  .sectlbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--mist);margin:6px 0 12px}
+  .btn{background:var(--teal);color:#fff;border:none;border-radius:10px;padding:13px 20px;font-size:16px;font-weight:600;cursor:pointer;width:100%;transition:background .15s}
+  .btn:hover{background:var(--teal-dk)}
+  .result{display:none;margin-top:4px}
+  .result.show{display:block}
+  .big{font-size:34px;font-weight:800;line-height:1.15;letter-spacing:-.5px;color:var(--good)}
+  .big small{font-size:16px;font-weight:600;color:var(--slate)}
+  .sub{color:var(--slate);font-size:14px;margin-top:6px}
+  .rowline{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px;gap:12px}
+  .rowline:last-child{border-bottom:none}
+  .pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;margin-bottom:10px;background:#e3f5ee;color:var(--good)}
+  .pill.warn{background:#fbeee0;color:var(--warn)}
+  .note{background:#f0f6f7;border-left:3px solid var(--teal);padding:12px 14px;border-radius:0 8px 8px 0;font-size:14px;color:var(--slate);margin-top:14px}
+  .note.warn{background:#fbf3ea;border-left-color:var(--warn)}
+  h2{font-size:20px;margin:6px 0 12px}
+  h3{font-size:16px;margin:16px 0 6px}
+  .prose p{color:var(--slate);font-size:15px;margin-bottom:12px}
+  .prose ul{color:var(--slate);font-size:15px;margin:0 0 12px 20px}
+  .prose li{margin-bottom:6px}
+  .prose b{color:var(--ink)}
+  .disclaimer{font-size:13px;color:var(--mist);background:#fff;border:1px dashed var(--line);border-radius:10px;padding:16px;margin-bottom:24px}
+  footer.site{background:var(--ink);color:#c4d2de;padding:28px 0;font-size:14px}
+  footer.site a{color:#fff;font-weight:600}
+  footer.site .wrap{display:flex;flex-direction:column;gap:8px}
+  .src{font-size:12px;color:#8da5b8}
+  .src a{color:#c4d2de}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="https://theinsurance.guide" target="_blank" rel="noopener">
+      <span class="dot"></span>
+      <span>TheInsurance.Guide<small>Clear answers on US insurance</small></span>
+    </a>
+    <a class="nav-cta" href="https://spotclips.github.io/">All free calculators →</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="https://spotclips.github.io/">← All calculators</a></p>
+  <h1>Life Insurance Cost Estimator: <em>ballpark your term premium</em></h1>
+  <p class="lede">Level term life is usually far cheaper than people expect. This tool gives you a <b>rough monthly
+    ballpark</b> for a healthy applicant, based on age, coverage, term length, tobacco use, and general health. It's an
+    educational estimate to set expectations — not a quote. No sign-up, nothing stored.</p>
+
+  <div class="card">
+    <div class="sectlbl">Your details</div>
+    <div class="grid">
+      <div class="field">
+        <label for="age">Your age</label>
+        <input id="age" type="text" inputmode="numeric" placeholder="35" />
+      </div>
+      <div class="field">
+        <label for="sex">Sex <span class="hint">(affects life expectancy pricing)</span></label>
+        <select id="sex">
+          <option value="1.0">Male</option>
+          <option value="0.85">Female</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="field">
+        <label for="coverage">Coverage amount <span class="hint">(death benefit)</span></label>
+        <div class="prefix"><span>$</span><input id="coverage" type="text" inputmode="numeric" placeholder="500,000" /></div>
+      </div>
+      <div class="field">
+        <label for="term">Term length</label>
+        <select id="term">
+          <option value="0.75">10 years</option>
+          <option value="0.85">15 years</option>
+          <option value="1.0" selected>20 years</option>
+          <option value="1.4">30 years</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="field">
+        <label for="health">General health</label>
+        <select id="health">
+          <option value="0.8">Excellent (athletic, no conditions)</option>
+          <option value="1.0" selected>Average (typical, minor/controlled issues)</option>
+          <option value="1.6">Below average (weight/BP/history concerns)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="tobacco">Tobacco use</label>
+        <select id="tobacco">
+          <option value="1.0">Non-tobacco</option>
+          <option value="2.5">Tobacco / nicotine</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn" id="calc">Estimate my monthly premium →</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <div class="card prose">
+    <h2>How this works</h2>
+    <h3>Term life pricing, in plain terms</h3>
+    <p>Insurers price level term life on the odds of paying out during the term. The biggest levers are <b>age</b> (the
+      single largest factor — rates rise every year), <b>tobacco use</b> (smokers pay dramatically more), your
+      <b>coverage amount</b>, the <b>term length</b>, and your overall <b>health</b>, which sorts you into a rate class.
+      This tool blends published rate-band patterns for each factor into a single ballpark, then shows a range because
+      your exact price depends on underwriting.</p>
+    <h3>Why buying young matters</h3>
+    <p>Because age drives the price and a level term locks your rate for the whole term, the cheapest policy you'll ever
+      qualify for is usually the one you buy today. Waiting costs more each year — and a new diagnosis can push you into
+      a worse rate class.</p>
+    <h3>This is a starting point, not a quote</h3>
+    <p>Real underwriting looks at your full medical history, family history, driving record, and more, and prices vary
+      meaningfully between insurers for the same profile. Use this to set expectations, then compare real quotes. First,
+      make sure you're sizing the <a href="https://spotclips.github.io/life-insurance-needs/">right coverage amount</a>,
+      and read the guides at <a href="https://theinsurance.guide" target="_blank" rel="noopener">TheInsurance.Guide</a>.</p>
+  </div>
+
+  <div class="disclaimer">
+    <b>Disclaimer.</b> Educational ballpark only — not financial or insurance advice, and not a quote or offer of
+    coverage. Actual premiums depend on full underwriting and vary by insurer and state; your real price could differ
+    from this estimate. Confirm with real quotes and a licensed agent. Built by
+    <a href="https://theinsurance.guide" target="_blank" rel="noopener">TheInsurance.Guide</a>.
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>A free, open-source tool from <a href="https://theinsurance.guide" target="_blank" rel="noopener">TheInsurance.Guide</a> — clear answers on US insurance.</div>
+    <div class="src">Method: age-band base rate per $100k for level term, adjusted by term length, sex, health, and tobacco, shown as a range. Open source on
+      <a href="https://github.com/spotclips/life-insurance-cost-estimator" target="_blank" rel="noopener">GitHub</a>.</div>
+  </div>
+</footer>
+
+<script>
+function num(v){ return Number(String(v).replace(/[^0-9.]/g,'')) || 0; }
+function money(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+// Base monthly premium per $100k of coverage: healthy non-tobacco, 20-year level term, male.
+function baseRatePer100k(age){
+  if (age < 30) return 5.0;
+  if (age < 35) return 5.5;
+  if (age < 40) return 7.0;
+  if (age < 45) return 11.0;
+  if (age < 50) return 17.0;
+  if (age < 55) return 28.0;
+  if (age < 60) return 46.0;
+  if (age < 65) return 80.0;
+  return 140.0;
+}
+function run(){
+  var age = num(document.getElementById('age').value);
+  var coverage = num(document.getElementById('coverage').value);
+  var term = num(document.getElementById('term').value);
+  var sex = num(document.getElementById('sex').value);
+  var health = num(document.getElementById('health').value);
+  var tobacco = num(document.getElementById('tobacco').value);
+  var el = document.getElementById('result');
+
+  if (!age || !coverage){ el.className='result show'; el.innerHTML='<p class="sub">Enter your age and coverage amount to see a ballpark monthly premium.</p>'; return; }
+  if (age < 18 || age > 75){ el.className='result show'; el.innerHTML='<p class="sub">This ballpark works best for ages 18–75. Outside that range, get a real quote.</p>'; return; }
+
+  var units = coverage / 100000;
+  var monthly = baseRatePer100k(age) * units * term * sex * health * tobacco;
+  var low = monthly * 0.75;
+  var high = monthly * 1.30;
+
+  var html = '';
+  html += '<span class="pill">Ballpark monthly premium</span>';
+  html += '<div class="big">'+money(low)+'–'+money(high)+' <small>/ month</small></div>';
+  html += '<div class="sub">Rough estimate for '+money(coverage)+' of '+ (document.getElementById('term').selectedOptions[0].text.toLowerCase()) +' level term, based on the details above. Your real price depends on underwriting.</div>';
+
+  html += '<div style="margin-top:18px">';
+  html += '<div class="rowline"><span>Midpoint estimate</span><b>'+money(monthly)+' / mo</b></div>';
+  html += '<div class="rowline"><span>Roughly per year</span><b>'+money(monthly*12)+' / yr</b></div>';
+  html += '<div class="rowline"><span>Coverage per dollar/month</span><b>'+money(coverage/Math.max(1,monthly))+'</b></div>';
+  html += '</div>';
+
+  if (tobacco > 1){
+    html += '<div class="note warn"><b>Tobacco is costing you a lot.</b> Smoker rates run several times higher. If you quit, you can usually re-shop for non-tobacco rates after the insurer\'s required smoke-free period.</div>';
+  }
+  html += '<div class="note"><b>Lock it in young.</b> Age is the biggest driver, and a level term keeps this rate flat for the whole term. Waiting almost always costs more. Compare real quotes across insurers — pricing for the same profile varies.</div>';
+
+  el.className='result show'; el.innerHTML=html;
+}
+document.getElementById('calc').addEventListener('click', run);
+['age','coverage'].forEach(function(id){
+  document.getElementById(id).addEventListener('keydown', function(e){ if(e.key==='Enter') run(); });
+});
+</script>
+</body>
+</html>
